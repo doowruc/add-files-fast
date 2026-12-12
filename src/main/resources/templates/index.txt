@@ -1,0 +1,16 @@
+.bowerrc.txt
+.cs-controller.txt
+.cs-enum.txt
+.cs-interface.txt
+.cs.txt
+.html.txt
+.json.txt
+.linq.txt
+.md.txt
+.razor.txt
+.vb-interface.txt
+.vb.txt
+bower.json.txt
+gruntfile.js.txt
+gulpfile.js.txt
+package.json.txt
