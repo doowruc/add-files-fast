@@ -1,4 +1,4 @@
-# rider-add-any-file
+# add-files-fast
 
 **Add Files Fast** (plugin ID `io.github.doowruc.addfilesfast`, which must never change once published):
 an unofficial JetBrains Rider port of Mads Kristensen's Visual Studio extension
@@ -13,7 +13,7 @@ account details, keys or tokens. Local overrides (such as `riderLocalPath`) go i
 
 - `InputParser`, `NameValidator`, `Templates` (`TemplateEngine`) and `ProjectLocator` are plain Kotlin with
   no IntelliJ imports, so they are unit-tested directly.
-- `AddAnyFileAction` is the menu action: dialog, file creation (one write command), opening editors.
+- `AddFilesFastAction` is the menu action: dialog, file creation (one write command), opening editors.
 - `RiderProjectModel` holds every call to Rider's undocumented project-model API. Each call is guarded, so a
   Rider change leaves files on disk with a warning rather than failing. Keep Rider API use in this file.
 - Built-in templates are in `src/main/resources/templates`, listed in `index.txt` (jar resources can't be listed).

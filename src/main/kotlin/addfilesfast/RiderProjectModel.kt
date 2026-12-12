@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.DataContext

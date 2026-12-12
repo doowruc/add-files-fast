@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.github.doowruc.addfilesfast</id>
     <name>Add Files Fast</name>
-    <vendor url="https://github.com/doowruc/rider-add-any-file">doowruc</vendor>
+    <vendor url="https://github.com/doowruc/add-files-fast">doowruc</vendor>
 
     <description><![CDATA[
     <p>Add one or more files or folders from the Solution Explorer by typing their names.
@@ -14,7 +14,7 @@
     </ul>
     <p>Files at the solution root go into <b>Solution Items</b>. Add your own templates in a
     <code>.templates</code> folder; see the
-    <a href="https://github.com/doowruc/rider-add-any-file">README</a> for the template rules.</p>
+    <a href="https://github.com/doowruc/add-files-fast">README</a> for the template rules.</p>
     <p>Based on Mads Kristensen's
     <a href="https://github.com/madskristensen/AddAnyFile">Add Any File</a> extension for Visual Studio
     (Apache 2.0). Not affiliated with or endorsed by its author.</p>
@@ -30,7 +30,7 @@
 
     <actions>
         <action id="AddFilesFast.Add"
-                class="addanyfile.AddAnyFileAction"
+                class="addfilesfast.AddFilesFastAction"
                 text="Files..."
                 description="Add one or more files or folders, filled from templates">
             <!-- Rider's Solution Explorer "Add" submenu, next to "File". -->

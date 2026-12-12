@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 /**
  * Rejects names that are not valid on Windows, so files created on a Mac still
