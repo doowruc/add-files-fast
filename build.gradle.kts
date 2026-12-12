@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,11 +6,16 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
-group = "addanyfile"
+group = "io.github.doowruc.addfilesfast"
 version = providers.gradleProperty("pluginVersion").get()
 
 // Rider 2026.2 runs on JBR 25.
 val jvmTargetVersion = 25
+
+// Compile against (and verify with) an installed Rider when there is one, to skip a multi-GB
+// download; otherwise (as on CI) download the Rider version in gradle.properties.
+val localRider = providers.gradleProperty("riderLocalPath").orNull?.takeIf { file(it).isDirectory }
+val riderVersion = providers.gradleProperty("riderVersion")
 
 repositories {
     mavenCentral()
@@ -20,14 +26,12 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        // Compile against an installed Rider when there is one, to skip a multi-GB download;
-        // otherwise (as on CI) download the Rider version in gradle.properties.
-        val localRider = providers.gradleProperty("riderLocalPath").orNull?.takeIf { file(it).isDirectory }
         if (localRider != null) {
             local(localRider)
         } else {
-            rider(providers.gradleProperty("riderVersion"))
+            rider(riderVersion)
         }
+        pluginVerifier()
         // Rider's project model (ProjectModelEntity, WorkspaceModel extensions) lives here.
         bundledModule("intellij.rider.rdclient.dotnet")
     }
@@ -58,6 +62,35 @@ intellijPlatform {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
             untilBuild = provider { null }
+        }
+        // The newest version's section of CHANGELOG.md, as HTML list items for the Marketplace listing.
+        changeNotes = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md")).asText.map { changelog ->
+            val section = changelog.split(Regex("(?m)^## ")).drop(1).firstOrNull().orEmpty()
+            section.lines().drop(1).filter { it.startsWith("- ") }
+                .map { it.removePrefix("- ").trim().replace("&", "&amp;").replace("<", "&lt;").replace(Regex("`([^`]*)`"), "<code>$1</code>") }
+                .joinToString("", "<ul>", "</ul>") { "<li>$it</li>" }
+        }
+    }
+
+    // Marketplace publishing. All values come from environment variables (GitHub secrets in the
+    // release workflow); none are ever committed. Signing is skipped when the key isn't set.
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
+
+    // JetBrains' plugin verifier: checks every API the plugin uses resolves in Rider.
+    pluginVerification {
+        ides {
+            if (localRider != null) {
+                local(file(localRider))
+            } else {
+                create(IntelliJPlatformType.Rider, riderVersion)
+            }
         }
     }
     // Searchable options need a headless IDE run; not worth it for one action.

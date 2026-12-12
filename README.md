@@ -1,8 +1,9 @@
-# Add Any File for Rider (unofficial port)
+# Add Files Fast
 
-A Rider plugin ported from Mads Kristensen's Visual Studio extension
-[Add Any File](https://github.com/madskristensen/AddAnyFile). Right-click in the
-Solution Explorer and choose **Add > Any File...**, then type:
+A plugin for JetBrains Rider, ported from Mads Kristensen's Visual Studio extension
+[Add Any File](https://github.com/madskristensen/AddAnyFile). It isn't affiliated with or
+endorsed by its author. Right-click in the Solution Explorer and choose **Add > Files...**,
+then type:
 
 | Input | Creates |
 |---|---|
@@ -33,7 +34,7 @@ Tokens: `{itemname}`, `{namespace}` and `{mvcprojectnamespace}`. A `$` marks whe
 ## Differences from the Visual Studio extension
 
 - **No default shortcut.** Shift+F2 is "Previous Highlighted Error" in Rider. Bind one in
-  Settings | Keymap (search for "Any File").
+  Settings | Keymap (search for "Add Files Fast").
 - **Files at the solution root go into "Solution Items".** Rider's own Add > File doesn't
   allow this; the plugin creates the "Solution Items" solution folder if needed, as the
   original did. Files added to a solution folder go into that folder.
@@ -64,6 +65,17 @@ isn't at `/Applications/Rider.app`. Without one, it downloads `riderVersion` (se
 ```
 
 Install the zip with Settings | Plugins | ⚙ | Install Plugin from Disk.
+
+## Releasing
+
+1. Update `pluginVersion` in `gradle.properties` and add a section at the top of `CHANGELOG.md`
+   (it becomes the Marketplace change notes), in a PR.
+2. After it merges, tag `main` with `v<version>` and push the tag. The **Release** workflow tests,
+   verifies, signs and publishes to the JetBrains Marketplace. Each version is then reviewed by
+   JetBrains before it appears.
+
+The workflow needs the `PUBLISH_TOKEN` secret, and `CERTIFICATE_CHAIN`, `PRIVATE_KEY` and
+`PRIVATE_KEY_PASSWORD` to sign. The first version had to be uploaded by hand on the Marketplace website.
 
 ## Licence
 

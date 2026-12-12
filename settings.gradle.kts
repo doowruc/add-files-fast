@@ -1,1 +1,1 @@
-rootProject.name = "AddAnyFile.Rider"
+rootProject.name = "add-files-fast"
