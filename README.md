@@ -75,7 +75,8 @@ Install the zip with Settings | Plugins | ⚙ | Install Plugin from Disk.
    JetBrains before it appears.
 
 The workflow needs the `PUBLISH_TOKEN` secret, and `CERTIFICATE_CHAIN`, `PRIVATE_KEY` and
-`PRIVATE_KEY_PASSWORD` to sign. The first version had to be uploaded by hand on the Marketplace website.
+`PRIVATE_KEY_PASSWORD` to sign (the PEM text as-is, not Base64). Version 0.1.0 was uploaded by hand
+on the Marketplace website, so never tag `v0.1.0`: the first workflow release is 0.1.1 or later.
 
 ## Licence
 

@@ -74,13 +74,14 @@ intellijPlatform {
 
     // Marketplace publishing. All values come from environment variables (GitHub secrets in the
     // release workflow); none are ever committed. Signing is skipped when the key isn't set.
+    // GitHub passes an unset secret as an empty string, so blank counts as unset.
     signing {
-        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
-        privateKey = providers.environmentVariable("PRIVATE_KEY")
-        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN").filter { it.isNotBlank() }
+        privateKey = providers.environmentVariable("PRIVATE_KEY").filter { it.isNotBlank() }
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD").filter { it.isNotBlank() }
     }
     publishing {
-        token = providers.environmentVariable("PUBLISH_TOKEN")
+        token = providers.environmentVariable("PUBLISH_TOKEN").filter { it.isNotBlank() }
     }
 
     // JetBrains' plugin verifier: checks every API the plugin uses resolves in Rider.

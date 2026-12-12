@@ -1,11 +1,13 @@
 # Publish to the JetBrains Marketplace when a version tag (v1.2.3) is pushed, or by hand from the Actions tab.
 # The tag must match pluginVersion in gradle.properties. Needs repository secrets:
 #   PUBLISH_TOKEN         a Marketplace token (plugins.jetbrains.com/author/me/tokens)
-#   CERTIFICATE_CHAIN     optional: plugin signing certificate chain (Base64 of chain.crt)
-#   PRIVATE_KEY           optional: signing private key (Base64 of private.pem)
-#   PRIVATE_KEY_PASSWORD  optional: the private key's password
-# Without the signing secrets the plugin is published unsigned. The very first version must be uploaded by hand on
-# the Marketplace website; this workflow publishes updates after that.
+#   CERTIFICATE_CHAIN     optional: signing certificate chain, the PEM text of chain.crt as-is (not Base64:
+#                         signing accepts Base64 but verifyPluginSignature doesn't)
+#   PRIVATE_KEY           optional: signing private key, PEM text as-is
+#   PRIVATE_KEY_PASSWORD  optional: the private key's password, if it has one
+# Without the signing secrets the plugin is published unsigned. The very first version (0.1.0) was uploaded by hand
+# on the Marketplace website; this workflow publishes later versions. Running it by hand publishes whatever
+# pluginVersion says, with no tag check, so only do that for a version not yet on the Marketplace.
 name: Release
 
 on:
@@ -43,7 +45,17 @@ jobs:
 
       - run: ./gradlew test verifyPlugin --console=plain --stacktrace
 
-      # signPlugin runs before publishPlugin when the signing secrets are set.
+      # Signing is skipped (and verifyPluginSignature has nothing to check) when the signing secrets aren't set.
+      # Separate Gradle runs: one run with both tasks fails Gradle's task-dependency validation.
+      - run: ./gradlew signPlugin --console=plain --stacktrace
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+      - run: ./gradlew verifyPluginSignature --console=plain --stacktrace
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+
       - run: ./gradlew publishPlugin --console=plain --stacktrace
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
