@@ -1,10 +1,21 @@
 
-# Weekly update PRs. Minor and patch updates of actions come grouped, one PR per ecosystem; a major
+# Weekly update PRs. Minor and patch updates of Gradle dependencies and actions come grouped, one PR per ecosystem; a major
 # version gets its own PR. CI tests each one; merge as usual (merge commit, on green CI). A version is proposed only
 # once it is 7 days old (cooldown): hijacked packages are usually found and pulled within hours or days.
 # Security updates ignore the cooldown, arrive at once, and are never grouped (no "applies-to: security-updates").
 version: 2
 updates:
+  # Gradle plugins and test libraries (build.gradle.kts) and the Gradle wrapper.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      gradle:
+        update-types: [minor, patch]
+
   # The CI workflow's actions.
   - package-ecosystem: github-actions
     directory: /

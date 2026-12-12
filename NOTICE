@@ -1,0 +1,8 @@
+Add Any File (unofficial port for JetBrains Rider)
+
+This plugin is a port of "Add Any File" for Visual Studio by Mads Kristensen,
+https://github.com/madskristensen/AddAnyFile, licensed under the Apache License 2.0.
+The file-name parser, template matching rules and the templates in
+src/main/resources/templates are derived from that project.
+
+It is not affiliated with or endorsed by the original author.
