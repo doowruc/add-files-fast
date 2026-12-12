@@ -30,4 +30,4 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       # No Rider on the runner, so the build downloads riderVersion from gradle.properties.
-      - run: ./gradlew test buildPlugin verifyPluginStructure --console=plain
+      - run: ./gradlew test buildPlugin verifyPluginStructure --console=plain --stacktrace

@@ -36,6 +36,9 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testImplementation("org.junit.jupiter:junit-jupiter-params:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // The downloaded Rider SDK (as on CI) registers IntelliJ's JUnit 5 session listener, which
+    // needs JUnit 4 classes at run time (IJPL-159134, in the IntelliJ Platform Gradle Plugin FAQ).
+    testRuntimeOnly("junit:junit:4.13.2")
 }
 
 kotlin {
