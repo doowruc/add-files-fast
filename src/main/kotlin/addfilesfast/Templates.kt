@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 import java.nio.file.Files
 import java.nio.file.Path

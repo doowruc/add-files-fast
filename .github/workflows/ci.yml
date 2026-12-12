@@ -30,4 +30,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       # No Rider on the runner, so the build downloads riderVersion from gradle.properties.
-      - run: ./gradlew test buildPlugin verifyPluginStructure --console=plain --stacktrace
+      # verifyPlugin runs JetBrains' plugin verifier, which checks every Rider API the plugin uses still resolves.
+      - run: ./gradlew test buildPlugin verifyPluginStructure verifyPlugin --console=plain --stacktrace

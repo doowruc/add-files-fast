@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 import kotlin.test.Test
 import kotlin.test.assertFailsWith

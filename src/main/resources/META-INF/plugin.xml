@@ -1,16 +1,23 @@
 <idea-plugin>
-    <id>addanyfile.port</id>
-    <name>Add Any File (unofficial port)</name>
-    <vendor>Add Any File port contributors</vendor>
+    <id>io.github.doowruc.addfilesfast</id>
+    <name>Add Files Fast</name>
+    <vendor url="https://github.com/doowruc/add-files-fast">doowruc</vendor>
 
     <description><![CDATA[
-    Quickly add files and folders from the Solution Explorer: type
-    <code>scripts/app.js</code>, <code>widget.(html,js,css)</code>,
-    <code>a.cs, b.cs</code> or <code>folder/</code>.
-    New files are filled from templates, including your own in <code>.templates</code> folders.
-    <br/><br/>
-    An unofficial port of Mads Kristensen's
-    <a href="https://github.com/madskristensen/AddAnyFile">Add Any File</a> extension for Visual Studio.
+    <p>Add one or more files or folders from the Solution Explorer by typing their names.
+    Choose <b>Add | Files...</b> and type, for example:</p>
+    <ul>
+      <li><code>Customer.cs</code>: a class, filled in from a template with the right namespace</li>
+      <li><code>scripts/app.js</code>: creates the <code>scripts</code> folder too</li>
+      <li><code>widget.(html,js,css)</code> or <code>a.cs, b.cs</code>: several files at once</li>
+      <li><code>docs/</code>: a folder</li>
+    </ul>
+    <p>Files at the solution root go into <b>Solution Items</b>. Add your own templates in a
+    <code>.templates</code> folder; see the
+    <a href="https://github.com/doowruc/add-files-fast">README</a> for the template rules.</p>
+    <p>Based on Mads Kristensen's
+    <a href="https://github.com/madskristensen/AddAnyFile">Add Any File</a> extension for Visual Studio
+    (Apache 2.0). Not affiliated with or endorsed by its author.</p>
     ]]></description>
 
     <!-- Rider's project model, used to add new files to the solution. Same pattern as
@@ -22,14 +29,14 @@
     <depends>com.intellij.modules.rider</depends>
 
     <actions>
-        <action id="AddAnyFile.Add"
-                class="addanyfile.AddAnyFileAction"
-                text="Any File..."
+        <action id="AddFilesFast.Add"
+                class="addfilesfast.AddFilesFastAction"
+                text="Files..."
                 description="Add one or more files or folders, filled from templates">
             <!-- Rider's Solution Explorer "Add" submenu, next to "File". -->
             <add-to-group group-id="SolutionViewAddGroup.PrimarySection" anchor="after" relative-to-action="NewFile"/>
             <!-- No default shortcut: Shift+F2, the original's, is "Previous Highlighted Error" in Rider.
-                 Bind one under Settings | Keymap | Plugins | Add Any File. -->
+                 Bind one under Settings | Keymap | Plugins | Add Files Fast. -->
         </action>
     </actions>
 </idea-plugin>

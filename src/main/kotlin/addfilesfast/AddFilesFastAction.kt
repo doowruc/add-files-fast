@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 import com.intellij.application.options.CodeStyle
 import com.intellij.openapi.actionSystem.ActionUpdateThread
@@ -25,7 +25,7 @@ private const val TITLE = "Add Any File"
  * Asks for one or more file or folder names and creates them in the selected folder,
  * or next to the selected or open file, filling new files from templates.
  */
-class AddAnyFileAction : AnAction(), DumbAware {
+class AddFilesFastAction : AnAction(), DumbAware {
 
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
 

@@ -1,4 +1,4 @@
-package addanyfile
+package addfilesfast
 
 /**
  * Turns the text typed into the dialog into the list of relative paths to create.
