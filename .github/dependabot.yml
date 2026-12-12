@@ -12,6 +12,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # The plugin runs on the Kotlin standard library bundled in Rider, so it must not be compiled with a newer Kotlin
+    # than Rider's (2.4 in Rider 2026.2). Only patch updates are proposed; raise the minor version by hand when the
+    # oldest supported Rider (pluginSinceBuild) bundles it.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       gradle:
         update-types: [minor, patch]

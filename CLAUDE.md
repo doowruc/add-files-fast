@@ -27,3 +27,4 @@ account details, keys or tokens. Local overrides (such as `riderLocalPath`) go i
   solution can only be checked there; test in a throwaway solution, since adding to "Solution Items" edits the `.sln`.
 - The build compiles against the installed Rider at `riderLocalPath`; without one it downloads `riderVersion`.
 - Plugin ID and name must not contain "Rider" (JetBrains' plugin checks reject it).
+- Kotlin stays on the minor version Rider bundles (2.4 for 2026.2); Dependabot only proposes Kotlin patch updates.
