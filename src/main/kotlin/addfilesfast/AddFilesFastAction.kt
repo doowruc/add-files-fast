@@ -7,7 +7,6 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.diagnostic.thisLogger
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
@@ -61,10 +60,10 @@ class AddFilesFastAction : AnAction(), DumbAware {
         // Add the files to the solution before opening them, so they open as part of their project.
         RiderProjectModel.register(project, created.map { it.file to it.registerAt }, selectedNode) { notRegistered ->
             if (project.isDisposed) return@register
-            // Open every new file, as the original does, leaving the last one focused.
-            val editors = FileEditorManager.getInstance(project)
+            // Open every new file, as the original does, leaving the last one focused. navigate() rather than
+            // FileEditorManager.openTextEditor, which 2026.3 deprecates; its replacement doesn't exist in 2026.2.
             created.forEachIndexed { index, item ->
-                editors.openTextEditor(OpenFileDescriptor(project, item.file, item.caret.coerceAtLeast(0)), index == created.lastIndex)
+                OpenFileDescriptor(project, item.file, item.caret.coerceAtLeast(0)).navigate(index == created.lastIndex)
             }
             if (notRegistered.isNotEmpty()) {
                 Messages.showWarningDialog(

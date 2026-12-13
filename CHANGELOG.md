@@ -2,6 +2,10 @@
 
 The newest section becomes the change notes on the JetBrains Marketplace.
 
+## 0.1.1
+
+- Opens new files without an API that Rider 2026.3 deprecates.
+
 ## 0.1.0
 
 - First release: add one or more files or folders from Rider's Solution Explorer (Add | Files...).

@@ -1,4 +1,5 @@
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -16,6 +17,7 @@ val jvmTargetVersion = 25
 // download; otherwise (as on CI) download the Rider version in gradle.properties.
 val localRider = providers.gradleProperty("riderLocalPath").orNull?.takeIf { file(it).isDirectory }
 val riderVersion = providers.gradleProperty("riderVersion")
+val verifyRiderVersions = providers.gradleProperty("verifyRiderVersions").orElse("")
 
 repositories {
     mavenCentral()
@@ -92,7 +94,20 @@ intellijPlatform {
             } else {
                 create(IntelliJPlatformType.Rider, riderVersion)
             }
+            // Newer Riders too, so deprecations show up here before the Marketplace's own verifier reports them.
+            verifyRiderVersions.get().split(',').map { it.trim() }.filter { it.isNotEmpty() }.forEach {
+                create(IntelliJPlatformType.Rider, it)
+            }
         }
+        failureLevel = listOf(
+            VerifyPluginTask.FailureLevel.COMPATIBILITY_PROBLEMS,
+            VerifyPluginTask.FailureLevel.INVALID_PLUGIN,
+            VerifyPluginTask.FailureLevel.DEPRECATED_API_USAGES,
+            VerifyPluginTask.FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES,
+            VerifyPluginTask.FailureLevel.INTERNAL_API_USAGES,
+            VerifyPluginTask.FailureLevel.OVERRIDE_ONLY_API_USAGES,
+            VerifyPluginTask.FailureLevel.NON_EXTENDABLE_API_USAGES,
+        )
     }
     // Searchable options need a headless IDE run; not worth it for one action.
     buildSearchableOptions = false
