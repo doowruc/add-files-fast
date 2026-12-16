@@ -1,5 +1,8 @@
 # Add Files Fast
 
+[![JetBrains Marketplace version](https://img.shields.io/jetbrains/plugin/v/37305)](https://plugins.jetbrains.com/plugin/37305-add-files-fast)
+[![JetBrains Marketplace downloads](https://img.shields.io/jetbrains/plugin/d/37305)](https://plugins.jetbrains.com/plugin/37305-add-files-fast)
+
 A plugin for JetBrains Rider, ported from Mads Kristensen's Visual Studio extension
 [Add Any File](https://github.com/madskristensen/AddAnyFile). It isn't affiliated with or
 endorsed by its author. Right-click in the Solution Explorer and choose **Add > Files...**,
@@ -15,6 +18,11 @@ then type:
 | `sln/README.md`, `prj/notes.md` | the file at the solution or project root |
 
 The dialog checks names against Windows rules too, so they work for everyone.
+
+## Install
+
+In Rider, open **Settings > Plugins > Marketplace** and search for **Add Files Fast**, or install it
+from its [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/37305-add-files-fast).
 
 ## Templates
 
